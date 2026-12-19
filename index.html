@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find shared weekday working hours across time zones. Daylight-saving changes are handled using IANA time-zone data in your browser.">
+  <meta name="theme-color" content="#101a27">
+  <title>Timezone Overlap · Shared Working Hours</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/overlap.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header><a class="brand" href="#top"><span class="mark">↔</span> Timezone Overlap</a><span class="privacy">Local calculation · No sign-in</span></header>
+    <section class="intro" id="top"><p class="eyebrow">MEETING PLANNER</p><h1>Find a time that works across time zones.</h1><p>Set each person's local workday and see the shared weekday windows. Daylight-saving offsets are calculated for the date you choose.</p></section>
+    <form id="planner" class="panel">
+      <div class="section-title"><div><p class="eyebrow">DATE</p><h2>Choose the reference date</h2></div></div>
+      <label class="date-label">Date in the first participant's time zone<input id="reference-date" type="date" required></label>
+      <div class="section-title participants-title"><div><p class="eyebrow">PEOPLE</p><h2>Local working hours</h2></div><span id="participant-count" class="count">3 / 4</span></div>
+      <p class="helper">Use IANA names such as <code>Europe/Paris</code> or <code>America/New_York</code>. Hours must use 15-minute intervals and fit within one local day.</p>
+      <datalist id="zones"></datalist>
+      <div id="participants" class="participants"></div>
+      <button id="add-person" class="secondary-button" type="button">+ Add participant</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <section class="results-section"><div class="section-title"><div><p class="eyebrow">RESULTS</p><h2>Shared windows</h2></div><span class="step-note">15-minute precision</span></div><div id="output" class="output" aria-live="polite"></div></section>
+    <footer><p>Only Monday–Friday local time is considered. Public holidays, lunch breaks, overnight shifts, and personal calendar events are not included. Time-zone calculations use the browser's IANA data.</p></footer>
+  </main>
+</body>
+</html>

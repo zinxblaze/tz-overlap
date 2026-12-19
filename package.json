@@ -1,0 +1,8 @@
+{
+  "name": "tz-overlap",
+  "version": "1.0.0",
+  "description": "A local, daylight-saving-aware working-hours overlap planner.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
