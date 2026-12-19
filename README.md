@@ -2,7 +2,7 @@
 
 A no-dependency meeting planner that finds shared weekday working hours across two to four time zones. It uses the browser's IANA time-zone database, so offsets are recalculated for the date instead of assuming that a city is always a fixed number of hours ahead.
 
-**[Open the planner](https://zinxblaze.github.io/tz-overlap/)**
+**[Open the planner](https://tz-overlap.pages.dev/)**
 
 ## Run locally
 
