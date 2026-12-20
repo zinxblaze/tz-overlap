@@ -47,7 +47,7 @@
     if (!report.windows.length) {
       const message = document.createElement("p");
       message.className = "empty-state";
-      message.textContent = "No shared weekday work time was found for this date. Try another date or adjust working hours.";
+      message.textContent = "No shared weekday window meets the minimum length for this date. Try another date or adjust working hours.";
       output.append(message);
       return;
     }
@@ -84,7 +84,7 @@
 
   function calculate() {
     try {
-      const report = TimezoneOverlap.findOverlaps(dateInput.value, collect());
+      const report = TimezoneOverlap.findOverlaps(dateInput.value, collect(), { minMinutes: Number($("#duration").value) });
       render(report);
       status.textContent = `Date interpreted in ${report.referenceZone}. All calculations run locally.`;
       status.dataset.state = "ok";

@@ -34,3 +34,5 @@ Tests cover daylight-saving offset differences, weekend boundaries, invalid time
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Choose a minimum meeting length from 15 minutes to two hours. Results show the entire shared window for each match, including exact fits. The library accepts `minMinutes` in 15-minute increments.

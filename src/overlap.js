@@ -87,7 +87,11 @@
     const people = validateParticipants(participants);
     const referenceZone = people[0].zone;
     const maxResults = options && Number.isInteger(options.maxResults) ? Math.max(1, Math.min(options.maxResults, 100)) : 20;
-    // UTC noon is only an anchor. The wide search range covers the selected local day
+    const minimum = options?.minMinutes ?? STEP_MINUTES;
+    if (!Number.isInteger(minimum) || minimum < STEP_MINUTES || minimum % STEP_MINUTES) {
+      throw new Error("Meeting length must be a positive multiple of 15 minutes.");
+    }
+    // UTC midnight is only an anchor. The wide search range covers the selected local day
     // in all current civil time zones, including offsets with 30- and 45-minute parts.
     const scanStart = anchor - 36 * 60 * 60 * 1000;
     const scanEnd = anchor + 60 * 60 * 60 * 1000;
@@ -112,6 +116,7 @@
       let windowStart = matching[0];
       let previous = matching[0];
       const save = (end) => {
+        if (end - windowStart < minimum * 60000) return;
         windows.push({
           startUtc: new Date(windowStart).toISOString(),
           endUtc: new Date(end).toISOString(),

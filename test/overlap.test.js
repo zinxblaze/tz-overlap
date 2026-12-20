@@ -43,3 +43,12 @@ test("rejects an invalid IANA time zone and overnight work hours", () => {
     { zone: "Europe/London", start: "09:00", end: "17:00" },
   ]), /Overnight hours/);
 });
+
+test("meeting length includes exact fits and filters shorter windows", () => {
+  const people = weekdays("2026-01-05", ["UTC", "UTC"]);
+  people[1].start = "16:30";
+  const search = minMinutes => findOverlaps("2026-01-05", people, { minMinutes });
+  assert.equal(search(30).windows.length, 1);
+  assert.equal(search(45).windows.length, 0);
+  assert.throws(() => search(0));
+});

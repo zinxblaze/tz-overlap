@@ -17,6 +17,13 @@
     <form id="planner" class="panel">
       <div class="section-title"><div><p class="eyebrow">DATE</p><h2>Choose the reference date</h2></div></div>
       <label class="date-label">Date in the first participant's time zone<input id="reference-date" type="date" required></label>
+      <label class="date-label">Minimum meeting length
+        <select id="duration">
+          <option value="15">15 minutes</option><option value="30">30 minutes</option>
+          <option value="45">45 minutes</option><option value="60">1 hour</option>
+          <option value="90">90 minutes</option><option value="120">2 hours</option>
+        </select>
+      </label>
       <div class="section-title participants-title"><div><p class="eyebrow">PEOPLE</p><h2>Local working hours</h2></div><span id="participant-count" class="count">3 / 4</span></div>
       <p class="helper">Use IANA names such as <code>Europe/Paris</code> or <code>America/New_York</code>. Hours must use 15-minute intervals and fit within one local day.</p>
       <datalist id="zones"></datalist>
